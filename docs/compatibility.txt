@@ -1,6 +1,6 @@
 Back on Stage compatibility
 ================================
-The native EXE, GHWTDE.dll and SDL2.dll pins protect fixed addresses, calling
+The native ASI retains the EXE, GHWTDE.dll and SDL2.dll pins protect fixed addresses, calling
 conventions and object layouts. Loaded hook bytes and imported SDL targets are
 also checked before activation. Unknown native binaries are refused.
 
@@ -30,3 +30,11 @@ Offline tests do not execute the game engine or certify all real controllers,
 menus, score/sustain paths or other mod combinations. Gameplay testing remains
 manual. No game launch, live attachment, UI automation or device changes belong
 in the build/release pipeline.
+
+Back on Stage loads as plugins/BackOnStage.asi through Ultimate ASI Loader.
+The player package claims no standard Windows DLL name and includes no loader.
+This removes per-mod proxy filename collisions, not every possible mod/hook
+conflict. Preserve existing shared loader DLLs and settings. The ASI refuses
+legacy recovery proxies and duplicate instances rather than allowing two
+recovery managers to patch the same process. The new loading route remains
+subject to user-run gameplay confirmation.

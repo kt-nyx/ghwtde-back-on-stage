@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing version tag (for example v0.2.0)
+        description: Existing version tag (for example v0.3.0)
         required: true
 permissions:
   contents: write
@@ -29,7 +29,10 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release
-          path: ${{ runner.temp }}/release/*.*
+          path: |
+            ${{ runner.temp }}/release/*.zip
+            ${{ runner.temp }}/release/SHA256SUMS.txt
+            ${{ runner.temp }}/release/developer-metadata/
           if-no-files-found: error
       - name: Create draft preview release
         shell: pwsh
@@ -38,6 +41,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          $assets = @(Get-ChildItem "$env:RUNNER_TEMP/release" -File | ForEach-Object FullName)
-          gh release create $env:RELEASE_TAG @assets --verify-tag --draft --prerelease --title "Back on Stage $env:RELEASE_TAG" --notes "Download the ZIP without -source. Close the game and extract it beside GHWT_Definitive.exe. See README.md for requirements and controller recovery controls."
+          $player = Join-Path "$env:RUNNER_TEMP/release" ("Back-on-Stage-GHWTDE-" + $env:RELEASE_TAG.Substring(1) + '.zip')
+          if (!(Test-Path -LiteralPath $player -PathType Leaf)) { throw 'The player ZIP is missing.' }
+          gh release create $env:RELEASE_TAG $player --verify-tag --draft --prerelease --title "Back on Stage $env:RELEASE_TAG" --notes "Download Back-on-Stage-GHWTDE-$($env:RELEASE_TAG.Substring(1)).zip. Close the game and extract it beside GHWT_Definitive.exe. See README.md for ASI loader requirements and controller recovery controls. Complete corresponding source is available through this tag's Source code downloads."
           if ($LASTEXITCODE -ne 0) { throw 'Draft release creation failed.' }

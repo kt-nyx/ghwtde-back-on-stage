@@ -20,6 +20,6 @@ jobs:
       - name: Build and check without the game
         shell: pwsh
         run: ./tools/Build-Recovery.ps1 -BuildDirectory "$env:RUNNER_TEMP/build" -Configuration '${{ matrix.configuration }}'
-      - name: Test installer and removal
+      - name: Test player package
         shell: powershell
-        run: ./tools/test_installers.ps1
+        run: ./tools/test_package.ps1

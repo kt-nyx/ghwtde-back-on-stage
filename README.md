@@ -5,15 +5,17 @@ Keep playing when your guitar or controller briefly disconnects. Back on Stage r
 
 ## Install
 
-Requires **Guitar Hero World Tour: Definitive Edition 1.4.3.5 on Windows**.
+Requires **GHWT:DE 1.4.3.5 on Windows** and a **32-bit [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader#installation)**, which starts plugin mods. If you already have a compatible loader, keep it.
 
-If your game folder already has a `dinput8.dll` from another mod, do not overwrite it. Extract this ZIP to a separate folder and run **Install.cmd** for a checked installation. It will stop if another mod conflicts.
-
-1. Download the mod ZIP from [**Releases**](https://github.com/kt-nyx/ghwtde-back-on-stage/releases) (not the `-source.zip` file).
-2. Close the game and extract the ZIP into the folder containing `GHWT_Definitive.exe`.
+1. Download **Back-on-Stage-GHWTDE-0.3.0.zip** from [Releases](https://github.com/kt-nyx/ghwtde-back-on-stage/releases).
+2. Close the game. Open the ZIP and copy **DATA** and **plugins** into the folder containing `GHWT_Definitive.exe`.
 3. Start the game normally.
 
-For manual installations, update by extracting the new ZIP into the same game folder. If you used Install.cmd, use it again from a separate extracted folder. Both methods keep your settings.
+That's it. There is no installer to run. Updates use the same two folders and keep your settings.
+
+**Need the loader?** The [official 32-bit download](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases/download/Win32-latest/winmm-Win32.zip) contains `winmm.dll`. Put it beside `GHWT_Definitive.exe` only if that filename is unused. If it already exists, keep it and follow the loader's instructions rather than overwriting another mod.
+
+**Upgrading from 0.2.0 or earlier?** Remove only the old `dinput8.dll` that came from Back on Stage/Controller Recovery before installing this version. Do not remove a DLL supplied by another mod. Keep your existing settings. Never rename the old DLL to `.asi` or `dinput8Hooked.dll`.
 
 ## Use
 
@@ -23,21 +25,19 @@ If several controllers could belong to the missing player, pause and press **F10
 
 Guitars, drums, gamepads and other controllers supported by GHWT:DE can use recovery. Microphone audio capture is not included. Automatic pausing applies to offline play.
 
-## Settings
+## Optional settings
 
-Automatic pausing is on by default. To change it, copy `GHWTDEControllerRecovery.ini.example` to `GHWTDEControllerRecovery.ini` beside the game executable, then edit it with the game closed.
+Automatic pausing is on by default. Existing `GHWTDEControllerRecovery.ini` settings beside the game executable still work. For a new configuration, copy the example from `DATA\MODS\GHWTDEControllerRecovery` beside the executable and remove `.example` from its name.
 
 - `AutoPauseOnDisconnect=0`: reconnect without automatic pausing.
 - `Enabled=0`: disable recovery.
 
-Logs are saved at `%LOCALAPPDATA%\GHWTDEControllerRecovery\recovery.log`.
+Make changes with the game closed. Logs are at `%LOCALAPPDATA%\GHWTDEControllerRecovery\recovery.log`.
 
 ## Remove
 
-Close the game. If you used Install.cmd, run `tools\Remove-Recovery.ps1` with `-GameDirectory "your game folder" -Remove`.
-
-For a manual installation, remove this mod's `dinput8.dll` and `DATA\MODS\GHWTDEControllerRecovery` folder. Keep your configuration if you plan to reinstall.
+Close the game and delete **plugins\BackOnStage.asi** and **DATA\MODS\GHWTDEControllerRecovery**. Keep your settings if you plan to reinstall. Leave the shared ASI loader and other plugins in place.
 
 ## License
 
-[GNU GPL version 3 or later](LICENSE). [Credits](NOTICE.md).
+[GNU GPL version 3 or later](https://github.com/kt-nyx/ghwtde-back-on-stage/blob/main/LICENSE). [Credits](https://github.com/kt-nyx/ghwtde-back-on-stage/blob/main/NOTICE.md).

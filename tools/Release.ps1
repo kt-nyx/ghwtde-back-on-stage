@@ -14,9 +14,11 @@ if(!$version -or ($Tag -and $Tag -cne "v$version")){throw 'Release tag must matc
 $dirty=@(& git -C $repo status --porcelain --untracked-files=normal)
 if($LASTEXITCODE -ne 0 -or $dirty.Count){throw 'Commit source changes before making a release.'}
 & "$PSScriptRoot/Build-Recovery.ps1" -BuildDirectory $BuildDirectory -QbcPath $QbcPath -GameDirectory $GameDirectory -Configuration Release
+& "$PSScriptRoot/test_package.ps1"
 New-Item -ItemType Directory -Force -Path $OutputDirectory|Out-Null
 $stage=Join-Path $OutputDirectory ('package-'+[guid]::NewGuid().ToString('N'))
-& "$PSScriptRoot/Package-Recovery.ps1" -BuildDirectory $BuildDirectory -ScriptDirectory "$BuildDirectory/scripts" -OutputDirectory $stage
+$metadata=Join-Path $OutputDirectory 'developer-metadata'
+& "$PSScriptRoot/Package-Recovery.ps1" -BuildDirectory $BuildDirectory -ScriptDirectory "$BuildDirectory/scripts" -OutputDirectory $stage -MetadataDirectory $metadata
 $name="Back-on-Stage-GHWTDE-$version"
 $binary=Join-Path $OutputDirectory "$name.zip"
 $source=Join-Path $OutputDirectory "$name-source.zip"
@@ -25,5 +27,4 @@ Compress-Archive -Path "$stage/*" -DestinationPath $binary
 & git -C $repo archive --format=zip "--prefix=$name-source/" "--output=$source" HEAD
 if($LASTEXITCODE -ne 0){throw 'Source archive failed.'}
 @($binary,$source)|ForEach-Object { $h=Get-FileHash -LiteralPath $_ -Algorithm SHA256; "$($h.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_))" }|Set-Content -LiteralPath (Join-Path $OutputDirectory 'SHA256SUMS.txt') -Encoding ascii
-Copy-Item -LiteralPath "$BuildDirectory/scripts/script-build-report.json" -Destination (Join-Path $OutputDirectory 'script-build-report.json')
 Write-Output "Release assets ready in $OutputDirectory. Nothing was installed or published."

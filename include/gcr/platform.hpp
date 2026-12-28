@@ -14,6 +14,7 @@ std::wstring directory(const std::wstring& path);
 std::string sha256_file(const std::wstring& path);
 std::uint32_t checksum(std::string_view text) noexcept;
 void start_runtime(HMODULE self) noexcept;
+bool runtime_modules_ready() noexcept;
 bool memory_readable(const void* p, std::size_t size) noexcept;
 struct HookSpec { void* target; void* replacement; void** original; };
 bool install_hooks(const std::vector<HookSpec>& specs) noexcept;

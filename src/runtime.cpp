@@ -834,18 +834,19 @@ bool install_runtime_hooks(){
 }
 } // namespace
 
+bool runtime_modules_ready() noexcept {return GetModuleHandleW(L"GHWTDE.dll")&&GetModuleHandleW(L"SDL2.dll");}
 void start_runtime(HMODULE self) noexcept {
  try {
   selfModule=self;exe=GetModuleHandleW(nullptr);
   auto path=module_path(exe);auto name=path.substr(path.find_last_of(L"\\/")+1);
   if(_wcsicmp(name.c_str(),L"GHWT_Definitive.exe"))return;
   de=GetModuleHandleW(L"GHWTDE.dll");auto s=GetModuleHandleW(L"SDL2.dll");if(!de||!s){log("required loaded module absent: GHWTDE.dll=%p SDL2.dll=%p; forwarding only",de,s);return;}
-  auto config=directory(module_path(self))+L"\\GHWTDEControllerRecovery.ini";
+  const auto root=directory(path);
+  auto config=root+L"\\GHWTDEControllerRecovery.ini";
   options.enabled=GetPrivateProfileIntW(L"Recovery",L"Enabled",1,config.c_str())!=0;
   options.autoPause=GetPrivateProfileIntW(L"Recovery",L"AutoPauseOnDisconnect",1,config.c_str())!=0;
   options.diagnostics=GetPrivateProfileIntW(L"Recovery",L"DiagnosticLogging",1,config.c_str());
   if(!options.enabled){log("disabled by own config; forwarding only");return;}
-  const auto root=directory(path);
   if(reinterpret_cast<std::uintptr_t>(exe)!=0x400000){log("unsupported executable address=%p expected=00400000; no game hooks installed",exe);return;}
   bool binaries=true;
   binaries=check_binary_pin(path,"ddb3cceafeeaae4084dad39894731829e451b7d0d5c1ec3b6594c9844d97a79a")&&binaries;

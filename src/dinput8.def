@@ -1,8 +1,0 @@
-LIBRARY dinput8
-EXPORTS
-  DirectInput8Create=Gcr_DirectInput8Create @1
-  DllCanUnloadNow=Gcr_DllCanUnloadNow @2 PRIVATE
-  DllGetClassObject=Gcr_DllGetClassObject @3 PRIVATE
-  DllRegisterServer=Gcr_DllRegisterServer @4 PRIVATE
-  DllUnregisterServer=Gcr_DllUnregisterServer @5 PRIVATE
-  GetdfDIJoystick=Gcr_GetdfDIJoystick @6

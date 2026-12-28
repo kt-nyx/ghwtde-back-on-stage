@@ -11,5 +11,8 @@ licensed under **GNU GPL version 3 or later (GPL-3.0-or-later)**. See [LICENSE](
   The release contains no original game scripts, game libraries, music, artwork,
   or recordings. Compatibility fingerprints are metadata, not game assets.
 
-The complete project source, including the linked MinHook source, accompanies
-binary releases. No affiliation with the game or GHWT:DE developers is implied.
+The complete corresponding source, including the linked MinHook source, is
+available from the matching release tag's **Source code** downloads at
+https://github.com/kt-nyx/ghwtde-back-on-stage/releases . Local release preparation
+also produces a complete source ZIP for maintainers. No affiliation with the
+game or GHWT:DE developers is implied.
