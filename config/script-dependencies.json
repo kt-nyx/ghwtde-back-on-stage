@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "functions": [
+    {
+      "name": "nullscript",
+      "entry_key": "aee40f82",
+      "script_key": "0f7e902c",
+      "payload_sha256": "d35f397f7728b537f4ff31d45b6bba98d8021247b3fb10a8623001300932456d",
+      "payload_bytes": 14,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "0xf8ae4073",
+      "entry_key": "af2a87cd",
+      "script_key": "f8ae4073",
+      "payload_sha256": "cced0cc137749392d6979f3fce4f427463b419cb38f03aa1065dd385c94fd4c5",
+      "payload_bytes": 277,
+      "baseline_evidence": "original-2025-bytecode-identical"
+    },
+    {
+      "name": "0x3aeb7dcb",
+      "entry_key": "af2a87cd",
+      "script_key": "3aeb7dcb",
+      "payload_sha256": "0f7766c7da8246fd426ed24b01036d5ac060c30b8b693b6a62c85e56f997e6ee",
+      "payload_bytes": 273,
+      "baseline_evidence": "original-2025-bytecode-identical"
+    },
+    {
+      "name": "Is_ui_event_running",
+      "entry_key": "fac2360a",
+      "script_key": "7aad92ad",
+      "payload_sha256": "7a4620451843e1ab9e2e89ced8f3f7755fe8e97f82db17325b64ce9df665f972",
+      "payload_bytes": 73,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "ui_event_wait",
+      "entry_key": "fac2360a",
+      "script_key": "8842aea9",
+      "payload_sha256": "212b96b6ea79218e27bbd8c6716a55a3fc26fb723756c82e82c1899d6ab0f275",
+      "payload_bytes": 94,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "ui_event_wait_spawned",
+      "entry_key": "fac2360a",
+      "script_key": "799238ec",
+      "payload_sha256": "a52d119a45ca752a6eabe15a444d207368ccca0af8ebd224380a4a963a25290e",
+      "payload_bytes": 98,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "ui_event_wait_for_safe",
+      "entry_key": "fac2360a",
+      "script_key": "d26f2b38",
+      "payload_sha256": "1957518379a75f6f438a9645f84771b17c68f0b40324230d4d521013134e18dd",
+      "payload_bytes": 75,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "ui_event_get_top",
+      "entry_key": "fac2360a",
+      "script_key": "8c6bb4b0",
+      "payload_sha256": "d7480d21866f764528f49b9dffda701ab626a537e43fdcce2d003bcb4d2ae209",
+      "payload_bytes": 68,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "ui_event",
+      "entry_key": "fac2360a",
+      "script_key": "6017f1cc",
+      "payload_sha256": "2980609232f98c3506dba4a9595bd0b692ffdabbf0eb568fcb6fab7185bed4a2",
+      "payload_bytes": 152,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "ui_event_block",
+      "entry_key": "fac2360a",
+      "script_key": "2e86d939",
+      "payload_sha256": "b31ee624f5fc59bb58abbf298aef034a15576e97329961a362df5ee8c91f75f0",
+      "payload_bytes": 169,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "ui_event_spawned",
+      "entry_key": "fac2360a",
+      "script_key": "70e31a37",
+      "payload_sha256": "46c895cdaa890d254c53a8e6dd8b9a535a6ad61b4ecef2188982d1a3c7ae5e8f",
+      "payload_bytes": 285,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "disable_pause",
+      "entry_key": "7f691848",
+      "script_key": "12e0a4d6",
+      "payload_sha256": "d2f7408c3dbfc9d2e3f7ba2d59b9a2558e7faa4fb967bbe76065f28fbccbd887",
+      "payload_bytes": 91,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "enable_pause",
+      "entry_key": "7f691848",
+      "script_key": "c86350be",
+      "payload_sha256": "8bdc3807ebb0b24db6cc5cbdb074e5c12e7aff9b9813bba115f7f2f3eaa1a186",
+      "payload_bytes": 90,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "pausegh3",
+      "entry_key": "7f691848",
+      "script_key": "ad45aa17",
+      "payload_sha256": "c6e1ee0a8c06f0b9cfa0a6ecece7923755d14d13fedd2cfe441d746f87eb6ac6",
+      "payload_bytes": 363,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "do_gh3_pause",
+      "entry_key": "7f691848",
+      "script_key": "6aaae6a2",
+      "payload_sha256": "0d95cde2cdc9121c1d361a14e1f28c2db9ca72c3f2c3e81c4b0cce6060ee516c",
+      "payload_bytes": 161,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "unpausegh3",
+      "entry_key": "7f691848",
+      "script_key": "af2c09e2",
+      "payload_sha256": "36ac21bf9fdfd7daf3a082cb98cf9e099a4b1004253c00a7872ac1fc1a2eabee",
+      "payload_bytes": 564,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "do_gh3_unpause",
+      "entry_key": "7f691848",
+      "script_key": "612a6208",
+      "payload_sha256": "88ac43bc6e88369b4262b16aab5a1a80baedcdaf8cbf20820664eb30cf71d4f3",
+      "payload_bytes": 97,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "create_popup_warning_menu",
+      "entry_key": "89d5961d",
+      "script_key": "ae7ee7a3",
+      "payload_sha256": "2e64f27e9da8eb0727eb274d224fde451c5cff589ac3bc842141983b0dbfe182",
+      "payload_bytes": 1478,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "create_popup_warning_menu_options",
+      "entry_key": "89d5961d",
+      "script_key": "dda5f123",
+      "payload_sha256": "8446cfbf01a1c23a632ab14ed36a942badf38927fac9700aab177b548724d8d7",
+      "payload_bytes": 192,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "create_popup_warning_menu_option",
+      "entry_key": "89d5961d",
+      "script_key": "a88dea1c",
+      "payload_sha256": "53b4f61d8c1af159eb683e47afa7a30a34f48796cf1d806bbeb4b2fa32f97e16",
+      "payload_bytes": 858,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "create_popup_warning_text",
+      "entry_key": "89d5961d",
+      "script_key": "e8f07af7",
+      "payload_sha256": "04a915a3f6bf047d8403205f96c2242e835b8981c4e84c9742892ed44b6a353b",
+      "payload_bytes": 900,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "destroy_popup_warning_menu",
+      "entry_key": "89d5961d",
+      "script_key": "4f4e9bfd",
+      "payload_sha256": "9ad4acc96a1a9aef12a8d151b53962c605126f111243fc39a172584a82f72a7c",
+      "payload_bytes": 113,
+      "baseline_evidence": "audited-original-decompile"
+    },
+    {
+      "name": "generic_event_back",
+      "entry_key": "c27f31c0",
+      "script_key": "d6521cee",
+      "payload_sha256": "f36a30c1615cdca5d89d8949d9e5b0496b9ca7274923ad6f0d28fe2f339ad151",
+      "payload_bytes": 157,
+      "baseline_evidence": "audited-original-decompile"
+    }
+  ]
+}

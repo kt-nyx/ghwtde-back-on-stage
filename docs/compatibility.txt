@@ -1,0 +1,32 @@
+Back on Stage compatibility
+================================
+The native EXE, GHWTDE.dll and SDL2.dll pins protect fixed addresses, calling
+conventions and object layouts. Loaded hook bytes and imported SDL targets are
+also checked before activation. Unknown native binaries are refused.
+
+The current contract checks 23 required individual script-function records,
+not complete archives or enclosing QB entries. Unrelated script/data edits are
+accepted. Missing, changed, duplicate or malformed required functions are
+refused with diagnostics. The private bridge additionally validates schema,
+integer-node layout, readiness, cookie and request generations.
+
+The public build compiles project-owned scripts only. It copies no stock menu
+functions. F10 opens the recovery screen through the established input thread;
+the script checks pause state, UI transitions and unrelated dialog ownership.
+The build needs no game files. Installation and startup independently validate
+the user's game without modifying its archives.
+
+Raw PAK/PAB containers are supported. CHNK containers are refused explicitly.
+Recompression of a required function may require revalidation even if its
+meaning is unchanged, since its stored function body is fingerprinted. Later
+runtime overrides and the full transitive script graph are outside this check.
+
+Automatic recovery includes the existing-pause correction: a loss during a
+manual pause belongs to that pause episode. Recovered controls are synchronized
+before ordinary Resume completes. Fresh countdown losses revoke earlier resume
+permission, including rapid return. Existing pause-policy exclusions remain.
+
+Offline tests do not execute the game engine or certify all real controllers,
+menus, score/sustain paths or other mod combinations. Gameplay testing remains
+manual. No game launch, live attachment, UI automation or device changes belong
+in the build/release pipeline.

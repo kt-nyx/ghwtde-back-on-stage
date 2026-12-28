@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+"use strict";
+// Explicit maintainer audit. Never invoked by build/install to bless new input.
+const fs=require('fs'),path=require('path');const {readPak,payload,sha}=require('./validate_script_dependencies.cjs'),{key}=require('./generate_protocol.cjs');const {loadCompiler}=require('./build_scripts.cjs');
+function audit(game,qbcPath,baseline,oldGame){const q=loadCompiler(qbcPath);function archive(g){const p=path.join(g,'DATA/PAK');return readPak(fs.readFileSync(path.join(p,'tb.pak.xen')),fs.readFileSync(path.join(p,'tb.pab.xen')));}const es=archive(game),old=archive(oldGame);
+const names=[...new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../config/script-dependencies.json'))).functions.map(f=>f.name))];
+const canon=s=>{const r=q.Compile(s+"\n",null,{game:'ghwt',rawInput:true});if(r.errors?.length)throw Error(r.errors);return sha(r.data)};const split=t=>new Map([...t.matchAll(/^script (\w+|#"0x[\da-f]+")[\s\S]*?^endscript/gm)].map(m=>[m[1].startsWith('#')?Number(m[1].slice(2,-1)):key(m[1]),m[0]]));
+let rows=[],fail=[];for(const name of names){const id=name.startsWith('0x')?Number(name):key(name);let found=[];for(const e of es){try{const b=payload(e.data,e.name,id);found.push({e,b});}catch(err){if(!/missing or duplicated/.test(err.message)&&!/truncated/.test(err.message))throw err;}}if(!found.length){fail.push('Missing '+name);continue;}for(const record of found){const {e,b}=record,d=q.Decompile(e.data,null,{game:'ghwt'}),scripts=split(d.data);let proof;const f=path.join(baseline,'script-'+e.name.toString(16)+'.q');if(fs.existsSync(f)){const originals=split(fs.readFileSync(f,'utf8'));if(originals.has(id)&&scripts.has(id)&&canon(originals.get(id))===canon(scripts.get(id)))proof='audited-original-decompile';}if(!proof){const oe=old.find(x=>x.name===e.name);if(oe){try{if(sha(payload(oe.data,oe.name,id))===sha(b))proof='original-2025-bytecode-identical';}catch{}}}if(!proof){fail.push('Needs independent audit: '+name+' entry '+e.name.toString(16));continue;}rows.push({name,entry_key:e.name.toString(16).padStart(8,'0'),script_key:id.toString(16).padStart(8,'0'),payload_sha256:sha(b),payload_bytes:b.length,baseline_evidence:proof});}}
+if(fail.length)throw Error(fail.join('\n'));return{schema:1,functions:rows};}
+if(require.main===module){const [game,qbcPath,baseline,oldGame,out]=process.argv.slice(2);if(!out)throw Error('Usage: audit_script_dependencies game QBC.js original-decompile-folder original-game-root output.json');const m=audit(game,qbcPath,baseline,oldGame);fs.writeFileSync(out,JSON.stringify(m,null,2)+'\n');console.log(JSON.stringify({audited:m.functions.length,out}));}module.exports={audit};
+
+
+

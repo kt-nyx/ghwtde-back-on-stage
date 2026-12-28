@@ -1,0 +1,78 @@
+Back on Stage script integration - 0.2.0 PREVIEW
+==================================
+The script provides the optional recovery dialog for ambiguous controller
+assignments. The native module restores devices, preserves player assignments,
+and presents the normal offline pause menu after a disconnect. Reconnection
+never resumes a song automatically.
+
+Opening recovery
+----------------
+Press F10 while the game is in the foreground, from a menu or an already paused
+song. Native code recognizes a new key press on the input-owner game thread and
+calls gcr_open without parameters after the bridge is ready. A key held while
+the game is unfocused or starting does not become a later opening request.
+The script refuses an unpaused song, an existing recovery screen, a running UI
+transition, or an unrelated hardware dialog. Pause normally before pressing F10.
+The recovery dialog uses the game's own warning-menu widgets and all-controller
+input option. The shortcut opens the tools; compatible assigned controllers
+and the keyboard can then navigate them.
+
+Public script package
+---------------------
+The builder compiles only scripts/protocol.generated.q and scripts/recovery.q.
+It does not read, decompile, copy or modify game files. No native menu factory
+bodies or menu overrides are included. The package's script assets are:
+  DATA/MODS/GHWTDEControllerRecovery/Mod.ini
+  DATA/MODS/GHWTDEControllerRecovery/Scripts/GHWTDEControllerRecovery.qb.xen
+The game invokes GHWTDEControllerRecovery_Load using the QB file's basename.
+That callback registers gcr_after_mods, which registers the private recovery
+state and starts one monitor that can continue while gameplay is paused.
+
+Communication and ownership
+---------------------------
+config/protocol.json generates the C++ field checksums and QB declarations.
+The shared gcr_bridge contains 211 named integers, including 32 bounded candidate
+cells. Native code owns device state, generations, proposals and acknowledgements.
+Script code owns 27 heartbeat, player/context, request and UI fields.
+gcr_change_bridge validates existence/schema and delegates to the generated
+single-field adapter. Each provided, changed field receives one native Change;
+script_seq follows other metadata and request_seq is always last.
+
+The monitor reads player/context state every frame, writes context only when
+changed, and sends a heartbeat every 100 ms or immediately for a new native cookie.
+It preserves raw GetPlayerInfo controller values and bot_original_controller.
+One bounded native UI-stack scan handles pause exclusions. Native code checks
+actual game mode independently before protecting scoring. Online games are not
+automatically paused.
+
+An assignment follows challenge -> physical press/release -> proposed player
+assignment -> explicit confirmation. Commit requests retain the proposal's
+captured loss/topology/list generations. The native module revalidates presence,
+compatibility and ownership; a successful assignment never resumes gameplay.
+UI exit, reload and relevant connection changes discard stale intent. A late
+acknowledgement cannot resume after the dialog closes. Resume uses the normal
+countdown and preserves unrelated hardware/microphone warnings.
+
+Native widgets keep focus when displayed rows are unchanged. A popup-child
+marker plus an ownership flag prevent cleanup from destroying another dialog.
+Widget events carry a dialog generation; deferred escape carries a UI session.
+A missing bridge does not prevent Back or owned-widget cleanup. Candidate
+snapshots are compared only for changed native publications while that list is
+visible; unchanged frames do not scan all 32 candidates.
+
+Build and checks
+----------------
+Use the pinned NodeQBC revision 85500d5faa0d880ce721d884bf991453332fd371:
+  node tools/build_scripts.cjs --qbc <QBC.js> --out <staging>
+  node tools/check_scripts.cjs <staging> --qbc <QBC.js>
+No GameDirectory is needed. Checks inspect the actual compiled definitions,
+reject proprietary factory definitions, and exercise all 27 field mutations and
+bounded production guard expressions, including 2,048 randomized batches.
+The fixture runner does not execute game APIs, UI rendering, hardware or timing.
+
+config/script-dependencies.json retains 23 runtime function-body hashes (fingerprints)
+for the native script APIs actually used. Build emits that data and generates
+the matching C++ header without reading the game. Installation/runtime validate
+the user's installed game separately, alongside the three supported binary
+fingerprints. Unrelated archive edits are permitted. No game archive is shipped
+or changed. Physical behavior and actual UI rendering remain user-run tests.

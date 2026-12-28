@@ -1,0 +1,9 @@
+build/
+dist/
+third_party/
+docs/local/
+*.user
+*.pdb
+.tools/
+out/
+*.zip

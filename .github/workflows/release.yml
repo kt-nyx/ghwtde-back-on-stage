@@ -1,0 +1,43 @@
+name: Prepare release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag (for example v0.2.0)
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Build release assets
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: ./tools/Release.ps1 -Tag $env:RELEASE_TAG -BuildDirectory "$env:RUNNER_TEMP/build" -OutputDirectory "$env:RUNNER_TEMP/release"
+      - name: Keep downloadable workflow artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release
+          path: ${{ runner.temp }}/release/*.*
+          if-no-files-found: error
+      - name: Create draft preview release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          $assets = @(Get-ChildItem "$env:RUNNER_TEMP/release" -File | ForEach-Object FullName)
+          gh release create $env:RELEASE_TAG @assets --verify-tag --draft --prerelease --title "Back on Stage $env:RELEASE_TAG" --notes "Download the ZIP without -source. Close the game and extract it beside GHWT_Definitive.exe. See README.md for requirements and controller recovery controls."
+          if ($LASTEXITCODE -ne 0) { throw 'Draft release creation failed.' }
