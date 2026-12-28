@@ -19,7 +19,15 @@ $report=@{sourceKind='own-code-only';gameFilesRead=$false;factoryDefinitions=0;s
 WriteFile "$scripts/script-build-report.json" ($report|ConvertTo-Json)
 & "$PSScriptRoot/Package-Recovery.ps1" -BuildDirectory $build -ScriptDirectory $scripts -OutputDirectory $stage -MetadataDirectory $meta|Out-Null
 $expected=@('plugins/BackOnStage.asi',"$mod/Mod.ini","$mod/Scripts/GHWTDEControllerRecovery.qb.xen","$mod/GHWTDEControllerRecovery.ini.example","$mod/LICENSE","$mod/NOTICE.md","$mod/THIRD-PARTY-NOTICES.txt",'README.md')
-$actual=@(Get-ChildItem -LiteralPath $stage -File -Recurse|ForEach-Object {$_.FullName.Substring($stage.Length+1).Replace('\','/')})
+# Windows runners may expand an 8.3 TEMP alias in FullName. Build relative
+# names from directory entries instead of slicing a possibly different prefix.
+function PlayerFiles([string]$folder,[string]$prefix='') {
+ foreach($item in Get-ChildItem -LiteralPath $folder) {
+  if($item.PSIsContainer){PlayerFiles $item.FullName ($prefix+$item.Name+'/')}
+  else {$prefix+$item.Name}
+ }
+}
+$actual=@(PlayerFiles $stage)
 Check (@(Compare-Object $expected $actual).Count -eq 0) 'Player stage contains only the eight intended files'
 Check (-not(Test-Path -LiteralPath "$stage/dinput8.dll") -and -not(Test-Path -LiteralPath "$stage/Install.cmd") -and -not(Test-Path -LiteralPath "$stage/manifest.json")) 'No standard DLL, installer or manifest is shipped to players'
 $manifest=Get-Content -LiteralPath "$meta/manifest.json" -Raw|ConvertFrom-Json
