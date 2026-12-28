@@ -139,6 +139,20 @@ $f=NewFixture 'wrapper & space';New-Item -ItemType Directory -Path (Join-Path $f
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Install.cmd') -Destination (Join-Path $f.bundle 'Install.cmd')
 Copy-Item -LiteralPath $install -Destination (Join-Path $f.bundle 'tools/Install-Recovery.ps1')
 $psi=[Diagnostics.ProcessStartInfo]::new();$psi.FileName=$env:ComSpec;$psi.Arguments='/d /c ""'+(Join-Path $f.bundle 'Install.cmd')+'""';$psi.UseShellExecute=$false;$psi.CreateNoWindow=$true;$psi.RedirectStandardInput=$true;$psi.RedirectStandardOutput=$true;$psi.RedirectStandardError=$true
+$inputEncoding=[Console]::InputEncoding
+# .NET Framework creates an AutoFlush StreamWriter during Process.Start.
+# Use UTF-8 without a BOM before that writer is constructed.
+[Console]::InputEncoding=[Text.UTF8Encoding]::new($false)
 $proc=[Diagnostics.Process]::Start($psi)
-try {$proc.StandardInput.WriteLine($f.game);$proc.StandardInput.WriteLine('');$proc.StandardInput.Close();$output=$proc.StandardOutput.ReadToEnd();$errors=$proc.StandardError.ReadToEnd();if(-not $proc.WaitForExit(15000)){ $proc.Kill();throw 'Synthetic installer wrapper timed out' };Check ($proc.ExitCode -eq 0 -and (Test-Path -LiteralPath (Join-Path $f.game '.controller-recovery-install.json'))) "Batch wrapper installs a selected synthetic game with spaces and ampersand: $errors $output"} finally {$proc.Dispose()}
+try {
+ # GitHub's Windows PowerShell host can give this writer a BOM-emitting
+ # encoding. Send encoded bytes without its preamble, as interactive input has
+ # no BOM. Closing the base stream avoids the unused writer flushing one.
+ $inputBytes=$proc.StandardInput.Encoding.GetBytes($f.game+[Environment]::NewLine+[Environment]::NewLine)
+ $proc.StandardInput.BaseStream.Write($inputBytes,0,$inputBytes.Length)
+ $proc.StandardInput.BaseStream.Close()
+ $output=$proc.StandardOutput.ReadToEnd();$errors=$proc.StandardError.ReadToEnd()
+ if(-not $proc.WaitForExit(15000)){ $proc.Kill();throw 'Synthetic installer wrapper timed out' }
+ Check ($proc.ExitCode -eq 0 -and (Test-Path -LiteralPath (Join-Path $f.game '.controller-recovery-install.json'))) "Batch wrapper installs a selected synthetic game with spaces and ampersand: $errors $output"
+} finally {$proc.Dispose();[Console]::InputEncoding=$inputEncoding}
 [pscustomobject]@{passed=$true;checks=$script:checks;fixture_root=$root;scope='Synthetic archive/add-on files only; no game launch or live installation'}|ConvertTo-Json
