@@ -2,9 +2,6 @@
 
 The current preview is 0.3.0. Version metadata lives in CMakeLists.txt; the package and Mod.ini must match it. Original project code is GPL-3.0-or-later. MinHook 1.3.4 is vendored unmodified with its BSD license.
 
-The public name is Back on Stage. Existing `GHWTDEControllerRecovery` config,
-mod-folder, callback and receipt identifiers remain stable for upgrade compatibility.
-
 ## Build
 
 Install Git, Node.js 24, and Visual Studio 2022 with Desktop development with C++, the Windows SDK and CMake tools. Run from the repository:
@@ -41,6 +38,6 @@ The workflows are exercised on GitHub. The new ASI loading path and F10 screen s
 
 See [compatibility](docs/compatibility.txt) and [script integration](docs/script-integration.txt). Keep native binary, hook, import, layout and scoped function checks. A build must never automatically accept changed game functions. Preserve configuration, saves, bindings, other mods and rollback data. Do not launch or control the game in automated tests.
 
-## Plugin loading and migration
+## Plugin loading
 
-The ASI exports InitializeASI for 32-bit Ultimate ASI Loader. No work runs in DllMain. A pinned worker waits for native modules with a bounded deadline, then installs the existing guarded runtime. A per-process gate prevents duplicate copies. The bootstrap refuses known or signature-identified legacy recovery proxies; unrelated dinput8 libraries are left alone. Configuration remains beside the EXE, not beside the plugin. Never install an ASI alongside an active old recovery proxy or rename that proxy to another loadable DLL/ASI. No automatic migration deletes user DLLs.
+The 32-bit Ultimate ASI Loader calls `InitializeASI`. A background worker waits up to ten seconds for the game modules to load, then checks compatibility before activating recovery. Only one copy of recovery can run in each game process. Back on Stage reads its optional configuration from the folder containing the game executable.

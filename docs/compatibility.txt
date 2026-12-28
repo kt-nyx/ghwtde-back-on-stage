@@ -1,8 +1,9 @@
 Back on Stage compatibility
 ================================
-The native ASI retains the EXE, GHWTDE.dll and SDL2.dll pins protect fixed addresses, calling
-conventions and object layouts. Loaded hook bytes and imported SDL targets are
-also checked before activation. Unknown native binaries are refused.
+At startup the plugin checks GHWT_Definitive.exe, GHWTDE.dll and SDL2.dll
+against known versions to protect fixed addresses, calling conventions and
+object layouts. It checks loaded hook bytes and imported SDL targets before
+activation. Unknown native binaries are refused.
 
 The current contract checks 23 required individual script-function records,
 not complete archives or enclosing QB entries. Unrelated script/data edits are
@@ -13,8 +14,8 @@ integer-node layout, readiness, cookie and request generations.
 The public build compiles project-owned scripts only. It copies no stock menu
 functions. F10 opens the recovery screen through the established input thread;
 the script checks pause state, UI transitions and unrelated dialog ownership.
-The build needs no game files. Installation and startup independently validate
-the user's game without modifying its archives.
+The build needs no game files. At startup the plugin checks
+the installed game without modifying its archives.
 
 Raw PAK/PAB containers are supported. CHNK containers are refused explicitly.
 Recompression of a required function may require revalidation even if its
@@ -33,8 +34,6 @@ in the build/release pipeline.
 
 Back on Stage loads as plugins/BackOnStage.asi through Ultimate ASI Loader.
 The player package claims no standard Windows DLL name and includes no loader.
-This removes per-mod proxy filename collisions, not every possible mod/hook
-conflict. Preserve existing shared loader DLLs and settings. The ASI refuses
-legacy recovery proxies and duplicate instances rather than allowing two
-recovery managers to patch the same process. The new loading route remains
-subject to user-run gameplay confirmation.
+Multiple plugins can share the loader. Back on Stage prevents two copies
+of recovery from running in the same game process. Interactions with other
+mods still require gameplay testing.

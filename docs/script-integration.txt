@@ -1,4 +1,4 @@
-Back on Stage script integration - 0.2.0 PREVIEW
+Back on Stage script integration
 ==================================
 The script provides the optional recovery dialog for ambiguous controller
 assignments. The native module restores devices, preserves player assignments,
@@ -72,7 +72,7 @@ The fixture runner does not execute game APIs, UI rendering, hardware or timing.
 
 config/script-dependencies.json retains 23 runtime function-body hashes (fingerprints)
 for the native script APIs actually used. Build emits that data and generates
-the matching C++ header without reading the game. Installation/runtime validate
-the user's installed game separately, alongside the three supported binary
+the matching C++ header without reading the game. At startup the plugin
+checks the installed functions alongside the three supported binary
 fingerprints. Unrelated archive edits are permitted. No game archive is shipped
 or changed. Physical behavior and actual UI rendering remain user-run tests.
