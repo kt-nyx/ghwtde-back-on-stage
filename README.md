@@ -1,4 +1,6 @@
-# Back on Stage — Controller Reconnect for Guitar Hero World Tour: Definitive Edition
+# Back on Stage
+
+### Controller Reconnect for Guitar Hero World Tour: Definitive Edition
 
 Keep playing when your guitar or controller briefly disconnects. Back on Stage reconnects it to the same player slot without restarting the game. Offline songs pause automatically so you can reconnect and choose Resume.
 
